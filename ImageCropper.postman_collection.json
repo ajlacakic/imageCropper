@@ -1,0 +1,329 @@
+{
+	"info": {
+		"_postman_id": "da3d3667-27c0-473d-b801-c6cd56d78fe3",
+		"name": "ImageCropper",
+		"description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "49637225",
+		"_collection_link": "https://ajla-cakic-826889.postman.co/workspace/Ajla-%C4%8Caki%C4%87's-Workspace~806b063d-e5fb-4eeb-8cc3-e1e1ec297691/collection/49637225-da3d3667-27c0-473d-b801-c6cd56d78fe3?action=share&source=collection_link&creator=49637225"
+	},
+	"item": [
+		{
+			"name": "healthCheck",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		},
+		{
+			"name": "noAuth/image/generate",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "file",
+							"type": "file",
+							"src": "/C:/Users/ajlaa/Desktop/scissors-black-silhouette-icon-png-img-701751695033569anxix7mk6p.png"
+						},
+						{
+							"key": "points",
+							"value": "[{\"x\":10,\"y\":10},{\"x\":300,\"y\":10},{\"x\":300,\"y\":200}]\n",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/image/generate",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"image",
+						"generate"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "withAuth/image/generate",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6IjdVY3ZKRUZkMnRmV0hsMzFtcDNGTyJ9.eyJpc3MiOiJodHRwczovL2Rldi1vZ2J0eDVhanJxMnVwN3N0LnVzLmF1dGgwLmNvbS8iLCJzdWIiOiIwMms2RzkyMjZWUHJKTHJoZFJYUVc3UWR6QWlQVmFiV0BjbGllbnRzIiwiYXVkIjoiaHR0cHM6Ly9pbWFnZWNyb3BwZXIuYXBpIiwiaWF0IjoxNzYxOTA2NTI4LCJleHAiOjE3NjE5OTI5MjgsImd0eSI6ImNsaWVudC1jcmVkZW50aWFscyIsImF6cCI6IjAyazZHOTIyNlZQckpMcmhkUlhRVzdRZHpBaVBWYWJXIiwicGVybWlzc2lvbnMiOltdfQ.lmcHFdwyV4_Ik7UPjApkuCx1X8B6dRYNyqhDqfAGAuJZEDQdgeF2l39_gRmybYIqahLuJ8ASEWUa9B5rYnKAcqnii3qVevmQSY7RVJzNHE2_w7nctNw7BMX1YSuMk3RNiH8QVWCc7HHsu1JVLT2ZYiSnuaLf8ltNuHwEzhDlSQC8RM60CO5DMxbuMq34_glbFUY7X_-4QuOITuSNHvHialBik7SMSAe6JBcokaGc6hyXYaaLWz9kuJZ7GQMEH-QBnSgWIl-x9_BtRo6EgkeyRbKPEvXXxb9vjpt3PyE-8ErnHFjt2xJLVX8KPhjkdpx_nhxzu4xi6ov7d_oC_D51KQ",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6IjdVY3ZKRUZkMnRmV0hsMzFtcDNGTyJ9.eyJpc3MiOiJodHRwczovL2Rldi1vZ2J0eDVhanJxMnVwN3N0LnVzLmF1dGgwLmNvbS8iLCJzdWIiOiIwMms2RzkyMjZWUHJKTHJoZFJYUVc3UWR6QWlQVmFiV0BjbGllbnRzIiwiYXVkIjoiaHR0cHM6Ly9pbWFnZWNyb3BwZXIuYXBpIiwiaWF0IjoxNzYxOTEwNjE5LCJleHAiOjE3NjE5OTcwMTksImd0eSI6ImNsaWVudC1jcmVkZW50aWFscyIsImF6cCI6IjAyazZHOTIyNlZQckpMcmhkUlhRVzdRZHpBaVBWYWJXIiwicGVybWlzc2lvbnMiOltdfQ.kv_MiPV7D7u-js8z7kvEavZ97XlC_svOQP7NAcI-dsTjPMJsmA3BtZzhEUOinKHxpWwShUCMAZysQTyOHsGNd2EijU4EddSMWE7rfO0mg9z-az48BW9QL0vDKsQ8uszlCNsIFLkhz9F7RNY0rGqjPAW8di-R54d2AhZAJL62uRZcs-cYc1M_Cwkfqcf5_pf9q5zPdogEi_GPhtMLN-CsZ2XYd6xQf9apQKWnxEUq9nM3PYGqw85VmhcXtlN0bu3VDB8b1o1RMAZ1WwJppcVvOzl7Ym9a_-qNItFv5xfGu0K8EUYslkDdJmQgdnr27Q-4ABaycMAErZWJGlnc7mAQnA",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "file",
+							"type": "file",
+							"src": "/C:/Users/ajlaa/Desktop/png-clipart-scissors-icon-scissors-icon-logo-wikimedia-commons.png"
+						},
+						{
+							"key": "points",
+							"value": "[{\"x\":10,\"y\":10},{\"x\":300,\"y\":10},{\"x\":300,\"y\":200}]\n",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/image/generate",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"image",
+						"generate"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "withAuth/image/preview",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6IjdVY3ZKRUZkMnRmV0hsMzFtcDNGTyJ9.eyJpc3MiOiJodHRwczovL2Rldi1vZ2J0eDVhanJxMnVwN3N0LnVzLmF1dGgwLmNvbS8iLCJzdWIiOiIwMms2RzkyMjZWUHJKTHJoZFJYUVc3UWR6QWlQVmFiV0BjbGllbnRzIiwiYXVkIjoiaHR0cHM6Ly9pbWFnZWNyb3BwZXIuYXBpIiwiaWF0IjoxNzYxOTA2NTI4LCJleHAiOjE3NjE5OTI5MjgsImd0eSI6ImNsaWVudC1jcmVkZW50aWFscyIsImF6cCI6IjAyazZHOTIyNlZQckpMcmhkUlhRVzdRZHpBaVBWYWJXIiwicGVybWlzc2lvbnMiOltdfQ.lmcHFdwyV4_Ik7UPjApkuCx1X8B6dRYNyqhDqfAGAuJZEDQdgeF2l39_gRmybYIqahLuJ8ASEWUa9B5rYnKAcqnii3qVevmQSY7RVJzNHE2_w7nctNw7BMX1YSuMk3RNiH8QVWCc7HHsu1JVLT2ZYiSnuaLf8ltNuHwEzhDlSQC8RM60CO5DMxbuMq34_glbFUY7X_-4QuOITuSNHvHialBik7SMSAe6JBcokaGc6hyXYaaLWz9kuJZ7GQMEH-QBnSgWIl-x9_BtRo6EgkeyRbKPEvXXxb9vjpt3PyE-8ErnHFjt2xJLVX8KPhjkdpx_nhxzu4xi6ov7d_oC_D51KQ",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "file",
+							"type": "file",
+							"src": "/C:/Users/ajlaa/Desktop/cat.png"
+						},
+						{
+							"key": "points",
+							"value": "[{\"x\":50,\"y\":50},{\"x\":300,\"y\":50},{\"x\":300,\"y\":300},{\"x\":50,\"y\":300}]\n",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/image/preview",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"image",
+						"preview"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "withAuth/config",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6IjdVY3ZKRUZkMnRmV0hsMzFtcDNGTyJ9.eyJpc3MiOiJodHRwczovL2Rldi1vZ2J0eDVhanJxMnVwN3N0LnVzLmF1dGgwLmNvbS8iLCJzdWIiOiIwMms2RzkyMjZWUHJKTHJoZFJYUVc3UWR6QWlQVmFiV0BjbGllbnRzIiwiYXVkIjoiaHR0cHM6Ly9pbWFnZWNyb3BwZXIuYXBpIiwiaWF0IjoxNzYxOTA2NTI4LCJleHAiOjE3NjE5OTI5MjgsImd0eSI6ImNsaWVudC1jcmVkZW50aWFscyIsImF6cCI6IjAyazZHOTIyNlZQckpMcmhkUlhRVzdRZHpBaVBWYWJXIiwicGVybWlzc2lvbnMiOltdfQ.lmcHFdwyV4_Ik7UPjApkuCx1X8B6dRYNyqhDqfAGAuJZEDQdgeF2l39_gRmybYIqahLuJ8ASEWUa9B5rYnKAcqnii3qVevmQSY7RVJzNHE2_w7nctNw7BMX1YSuMk3RNiH8QVWCc7HHsu1JVLT2ZYiSnuaLf8ltNuHwEzhDlSQC8RM60CO5DMxbuMq34_glbFUY7X_-4QuOITuSNHvHialBik7SMSAe6JBcokaGc6hyXYaaLWz9kuJZ7GQMEH-QBnSgWIl-x9_BtRo6EgkeyRbKPEvXXxb9vjpt3PyE-8ErnHFjt2xJLVX8KPhjkdpx_nhxzu4xi6ov7d_oC_D51KQ",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"scaleDown\": 0.2,\r\n  \"logoPosition\": \"bottom-right\",\r\n  \"logoImageBase64\": \"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/wwAAgMBgN1nS3QAAAAASUVORK5CYII=\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/config",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"config"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "noAuth/config",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"scaleDown\": 0.25,\r\n  \"logoPosition\": \"bottom-right\",\r\n  \"logoImageBase64\": \"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/wwAAgMBgN1nS3QAAAAASUVORK5CYII=\"\r\n}\r\n"
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/config",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"config"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "noAuth/config/id",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"logoPosition\": \"bottom-right\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/config/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"config",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "withAuth/config/id",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6IjdVY3ZKRUZkMnRmV0hsMzFtcDNGTyJ9.eyJpc3MiOiJodHRwczovL2Rldi1vZ2J0eDVhanJxMnVwN3N0LnVzLmF1dGgwLmNvbS8iLCJzdWIiOiIwMms2RzkyMjZWUHJKTHJoZFJYUVc3UWR6QWlQVmFiV0BjbGllbnRzIiwiYXVkIjoiaHR0cHM6Ly9pbWFnZWNyb3BwZXIuYXBpIiwiaWF0IjoxNzYxOTA2NTI4LCJleHAiOjE3NjE5OTI5MjgsImd0eSI6ImNsaWVudC1jcmVkZW50aWFscyIsImF6cCI6IjAyazZHOTIyNlZQckpMcmhkUlhRVzdRZHpBaVBWYWJXIiwicGVybWlzc2lvbnMiOltdfQ.lmcHFdwyV4_Ik7UPjApkuCx1X8B6dRYNyqhDqfAGAuJZEDQdgeF2l39_gRmybYIqahLuJ8ASEWUa9B5rYnKAcqnii3qVevmQSY7RVJzNHE2_w7nctNw7BMX1YSuMk3RNiH8QVWCc7HHsu1JVLT2ZYiSnuaLf8ltNuHwEzhDlSQC8RM60CO5DMxbuMq34_glbFUY7X_-4QuOITuSNHvHialBik7SMSAe6JBcokaGc6hyXYaaLWz9kuJZ7GQMEH-QBnSgWIl-x9_BtRo6EgkeyRbKPEvXXxb9vjpt3PyE-8ErnHFjt2xJLVX8KPhjkdpx_nhxzu4xi6ov7d_oC_D51KQ",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"logoPosition\": \"bottom-right\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/config/3",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"config",
+						"3"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "noAuth/image/preview",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "file",
+							"type": "file",
+							"src": "/C:/Users/ajlaa/Desktop/cat.png"
+						},
+						{
+							"key": "points",
+							"value": "[{\"x\":50,\"y\":50},{\"x\":300,\"y\":50},{\"x\":300,\"y\":300},{\"x\":50,\"y\":300}]\n",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/image/preview",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"image",
+						"preview"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

@@ -1,0 +1,43 @@
+version: "3.9"
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: ic_db
+    environment:
+    
+      MYSQL_DATABASE: imagecropper
+      
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+    ports:
+      - "3306:3306"        
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "--password="]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  backend:
+    build: ./backend
+    container_name: ic_backend
+    env_file:
+      - ./backend/.env
+    ports:
+      - "5000:5000"        
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    container_name: ic_frontend
+    ports:
+      - "3000:3000"        
+    depends_on:
+      - backend
+
+volumes:
+  db_data:
