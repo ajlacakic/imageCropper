@@ -62,3 +62,47 @@ Run or test any endpoint directly.
 For secured endpoints, add your Auth0 access token under Authorization → Bearer Token.
 
 All deployment requirements are fulfilled: both frontend and backend have Dockerfiles, docker-compose.yml runs all services, ports are exposed, and the backend connects to the MySQL container via the Docker service name.
+
+
+Deployment (Bonus: Google Cloud + ngrok)
+
+The application is deployed on a Google Cloud VM using Docker containers and exposed publicly via ngrok for secure access.
+
+How to Access
+Service	URL	Description
+Frontend (Web App)	https://ortho-paronomastic-diana.ngrok-free.dev
+	Main interface for uploading and cropping images
+Backend (API Health Check)	https://ortho-paronomastic-diana.ngrok-free.dev/api/health
+	Returns API + database status JSON
+How It’s Hosted
+
+Deployed on Google Cloud Platform (Compute Engine)
+
+Runs three Docker containers managed by docker-compose:
+
+ic_frontend – React + Vite web app (port 3000)
+
+ic_backend – Node.js + Express API (port 5000)
+
+ic_db – MySQL database (port 3306)
+
+Exposed via ngrok tunnel for public HTTPS access
+
+Authentication handled by Auth0 (login and secured API routes)
+
+How to Verify Functionality
+
+Open the frontend link and log in using Auth0.
+
+Upload an image → click Preview → then Generate / Download.
+
+The cropped image with the logo overlay will download.
+
+API health check:
+
+Visit /api/health
+ to verify backend and DB connectivity.
+
+ Note:  
+The above ngrok link remains active only while the Google Cloud VM and ngrok tunnel are running.  
+To reproduce, start the VM, run `ngrok http 3000` in SSH, and use the generated URL to access the application.
